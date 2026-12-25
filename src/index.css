@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-plum-950: #140924;
+  --color-plum-900: #1E0F36;
+  --color-plum-800: #2C174E;
+  --color-plum-700: #3E216C;
+  --color-amethyst-600: #6D3EC7;
+  --color-amethyst-500: #8755E2;
+  --color-lavender-400: #AE88F2;
+  --color-lavender-300: #CEB5FA;
+  --color-lilac-200: #E5D7FC;
+  --color-lilac-100: #F2ECFC;
+  --color-lilac-50: #FAF7FE;
+  --color-gold-warm: #F3D081;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #180C29;
+    color: #F8F3FC;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Floating purple balloons */
+@keyframes balloonRise {
+  0% {
+    transform: translate3d(0, 112vh, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  25% {
+    transform: translate3d(18px, 78vh, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(-16px, 46vh, 0) rotate(-3.5deg);
+  }
+  75% {
+    transform: translate3d(14px, 16vh, 0) rotate(2.5deg);
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-10px, -22vh, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes softTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: scaleY(1.12) scaleX(0.94) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.95) scaleX(1.06) rotate(-2deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scaleY(1.08) scaleX(0.96) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+@keyframes smokeDrift {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -42px, 0) scale(1.7);
+  }
+}
+
+@keyframes heartbeatSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.09);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.06);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shimmerTitle {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes auroraShift {
+  0%, 100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.14);
+    opacity: 0.88;
+  }
+}
+
+@keyframes snoopyDance {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate3d(0, -10px, 0) rotate(2deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) rotate(-1.5deg);
+  }
+  75% {
+    transform: translate3d(0, -12px, 0) rotate(1.8deg) scale(1.03);
+  }
+}
+
+@keyframes snoopySway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes snoopyKenBurns {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -1.2%, 0);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(-18px, 12px, 0) rotate(-32deg) scaleX(1);
+  }
+  24% {
+    opacity: 0;
+    transform: translate3d(-240px, 150px, 0) rotate(-32deg) scaleX(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-240px, 150px, 0) rotate(-32deg) scaleX(0);
+  }
+}
+
+@keyframes starGlowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.24);
+    opacity: 1;
+  }
+}
+
+@keyframes haloRing {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.08;
+  }
+}
+
+.animate-balloon-rise {
+  animation: balloonRise var(--duration, 18s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-snoopy-dance {
+  animation: snoopyDance 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-snoopy-sway {
+  animation: snoopySway 5.4s ease-in-out var(--sway-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-snoopy-kenburns {
+  animation: snoopyKenBurns 10s ease-in-out var(--kb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-aurora-shift {
+  animation: auroraShift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shooting-star {
+  animation: shootingStar var(--shoot-dur, 7.5s) ease-out var(--shoot-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-star-glow {
+  animation: starGlowPulse var(--star-dur, 3s) ease-in-out var(--star-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-halo-ring {
+  animation: haloRing 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-soft-twinkle {
+  animation: softTwinkle var(--twinkle-duration, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.animate-candle-flicker {
+  animation: candleFlicker 0.9s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-smoke-drift {
+  animation: smokeDrift 2.2s ease-out forwards;
+}
+
+.animate-heartbeat-soft {
+  animation: heartbeatSoft 2.8s ease-in-out infinite;
+}
+
+.animate-card-reveal {
+  animation: cardReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-title-gradient {
+  background: linear-gradient(120deg, #FFFFFF 0%, #F0E4FF 28%, #D4B4FE 52%, #F9E3A6 75%, #FFFFFF 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerTitle 7.5s ease-in-out infinite;
+}
+
+/* 3D Perspective utilities for interactive envelope & flip cards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.envelope-flap-open {
+  transform: rotateX(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-balloon-rise,
+  .animate-gentle-float,
+  .animate-snoopy-dance,
+  .animate-snoopy-sway,
+  .animate-snoopy-kenburns,
+  .animate-aurora-shift,
+  .animate-shooting-star,
+  .animate-star-glow,
+  .animate-halo-ring,
+  .animate-soft-twinkle,
+  .animate-candle-flicker,
+  .animate-heartbeat-soft,
+  .hero-title-gradient {
+    animation: none !important;
+  }
+  .animate-balloon-rise {
+    opacity: 0.35;
+    transform: translate3d(0, 30vh, 0);
+  }
+}

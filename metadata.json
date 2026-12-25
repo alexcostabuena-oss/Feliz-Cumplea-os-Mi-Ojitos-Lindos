@@ -1,0 +1,6 @@
+{
+  "name": "Feliz Cumpleaños Mi Ojitos Lindos",
+  "description": "Tarjeta interactiva animada de cumpleaños en color morado con temática de Snoopy, globos flotantes, confeti cayendo, música romántica y progreso guardado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
